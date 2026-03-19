@@ -3462,7 +3462,7 @@ def save_era5_gt_cache(cache_root: str, want_time: str, num_rollout_steps: int, 
 class GlobalInputs:
     # —— Save / scheduling —— #
     save_mode: str = "by_dates"             # "by_dates" | "by_params"
-    output_dir: str = "/fs/.../general_guidance_output"
+    output_dir: str = "/nfshomes/aymsayed/tc/general_guidance_output"
     baseline_cache_dir: Optional[str] = None  # Baseline cache dir; None disables cache
     epoch: int = 0
     only_guided: bool = False
@@ -3484,16 +3484,16 @@ class GlobalInputs:
     )
     years_train: Tuple[int, int] = (2020, 2021)
     years_eval: Tuple[int, int] = (2022, 2023)
-    tracks_folder: str = "/fs/nexus-projects/DeepOptic_Ev/16_WeatherControl/tracks"
+    tracks_folder: str = "/nfshomes/aymsayed/tc/tracks"
     step_12h: bool = True
     dask_num_workers: int = 2
     from_cache: bool = False
-    cache_file: str = "/fs/nexus-projects/DeepOptic_Ev/16_WeatherControl/debug_result/eval_batch_cache_from_train.pt"
+    cache_file: str = "/nfshomes/aymsayed/tc/debug_result/eval_batch_cache_from_train.pt"
     # ERA5 batch cache dir: None disables caching.
     # When enabled, preprocessed batch is saved on first load and reused afterward.
     era5_cache_dir: Optional[str] = None
 
-    full_model_path: Optional[str] = "/fs/nexus-projects/DeepOptic_Ev/16_WeatherControl/debug_result/09-05_training/09-05_training_checkpoint_19k.pt"
+    full_model_path: Optional[str] = "/nfshomes/aymsayed/tc/debug_result/09-05_training/09-05_training_checkpoint_19k.pt"
 
 
 @dataclasses.dataclass
@@ -4602,7 +4602,7 @@ if __name__ == "__main__":
     # 0. Root directory configuration (Root Path - modify here for different machines)
     # -------------------------------------------------------------------------
     # All local paths are based on this root directory; only change this line when migrating
-    ROOT_DIR: str = "/fs/nexus-projects/DeepOptic_Ev/16_WeatherControl"
+    ROOT_DIR: str = "/nfshomes/aymsayed/tc/"
 
     # -------------------------------------------------------------------------
     # 0. Guidance Method Selection (core mode selection - mutually exclusive)
@@ -4671,7 +4671,7 @@ if __name__ == "__main__":
     # 5. Rollout configuration
     # -------------------------------------------------------------------------
     ENABLE_ROLLOUT: bool = True
-    ROLLOUT_DAYS: int = 4
+    ROLLOUT_DAYS: int = 2
     NUM_ROLLOUT_STEPS: int = ROLLOUT_DAYS * 2
     GUIDANCE_ON_FIRST_STEP: bool = True
     ONLY_BASELINE: bool = True
@@ -4692,7 +4692,7 @@ if __name__ == "__main__":
         
         READOUT_COLLECT_STEPS_FOR_VIS = (19)
         SWEEP_GUIDE_LR = [0.000000000000000001]  # learning rate
-        SWEEP_RANDOM_SEEDS = [789, 1000, 100, xxx, xxx, 123, 213]  # Random seeds
+        SWEEP_RANDOM_SEEDS = [789, 1000, 100, 834, 300, 123, 213]  # Random seeds
         
         # Not using input_manipulation
         INTENSITY_SCALING_CONFIGS = []
@@ -4812,7 +4812,7 @@ if __name__ == "__main__":
         SWEEP_GUIDE_OPT_CONFIGS = [[(1, 1, 1)]]
         READOUT_COLLECT_STEPS_FOR_VIS = (19,)  # only collect the last denoising step
         SWEEP_GUIDE_LR = [0.000000000000000001]
-        SWEEP_RANDOM_SEEDS = [789]
+        SWEEP_RANDOM_SEEDS = [789, 42, 123, 456, 1000, 2024, 314, 777, 555, 999]#, 101, 808, 630, 271, 512, 1337, 2048, 360, 719, 903]
         INTENSITY_SCALING_CONFIGS = []
         SHIFT_CONFIGS = []
         WARP_CONFIGS = None
